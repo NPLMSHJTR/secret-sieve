@@ -18,7 +18,7 @@ const state = { wasm: null, sieve: 0 };
 
 // Build realistic synthetic sample at runtime so repo never embeds literal tokens
 function buildDemoSample() {
-  const gh = ["ghp", "_", "9kLm2PqRsT4vWxYz8AbCdEfGhIjKlMnOpQrS"].join("");
+  const gh = ["ghp", "_", "9kLm2PqRsT4vWxYz8NqWrTzYpKmJvHxDnBsF"].join("");
   const aws = ["AKIA", "7X9Q2M4P8L3K5N6R2T9W"].join("");
   const stripe = ["sk_", "live_", "9mN2pQ5rT8vW1xY4zA7bC0dE3fG"].join("");
   const db = ["postgres://", "prod_admin:S3cr3tP4ssW0rd99", "@db.internal:5432/payments"].join("");

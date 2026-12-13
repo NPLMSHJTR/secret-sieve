@@ -17,7 +17,7 @@ mod tests {
     #[test]
     fn detects_major_cloud_ai_vcs_db_and_jwt_secrets() {
         // Synthesize realistic test tokens at runtime so static push-protection never false-positives
-        let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8AbCdEfGhIjKlMnOpQrS"].concat();
+        let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8NqWrTzYpKmJvHxDnBsF"].concat();
         let aws_tok = ["AKIA", "7X9Q2M4P8L3K5N6R2T9W"].concat();
         let stripe_tok = ["sk_live_", "9mN2pQ5rT8vW1xY4zA7bC0dE3fG"].concat();
         let db_uri = ["postgres://", "admin:S3cr3tP4ssW0rd99", "@db.prod.internal:5432/app"].concat();
@@ -70,12 +70,12 @@ mod tests {
 
     #[test]
     fn safe_redaction_and_sarif_export_work_end_to_end() {
-        let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8AbCdEfGhIjKlMnOpQrS"].concat();
+        let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8NqWrTzYpKmJvHxDnBsF"].concat();
         let src = format!("token = \"{gh_tok}\"\n");
         let (redacted, findings) = redact_text("config.toml", &src);
         assert_eq!(findings.len(), 1);
         assert!(!redacted.contains(&gh_tok));
-        assert!(redacted.contains("ghp_****pQrS"));
+        assert!(redacted.contains("ghp_****nBsF"));
 
         let sarif = format_sarif(&findings);
         assert!(sarif.contains("\"version\":\"2.1.0\""));
@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn wasm_c_abi_scan_and_redact_lifecycle() {
-        let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8AbCdEfGhIjKlMnOpQrS"].concat();
+        let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8NqWrTzYpKmJvHxDnBsF"].concat();
         let src = format!("GITHUB_TOKEN={gh_tok}\n");
         // SAFETY: Exercise exact WASM C-ABI lifecycle
         unsafe {

@@ -174,7 +174,7 @@ fn main() -> ExitCode {
     }
 
     if smoke_test {
-        let gh = ["ghp", "_", "9kLm2PqRsT4vWxYz8AbCdEfGhIjKlMnOpQrS"].concat();
+        let gh = ["ghp", "_", "9kLm2PqRsT4vWxYz8NqWrTzYpKmJvHxDnBsF"].concat();
         let aws = ["AKIA", "7X9Q2M4P8L3K5N6R2T9W"].concat();
         let sample = format!("GITHUB_TOKEN={gh}\nAWS_KEY={aws}\n");
         let t0 = Instant::now();
