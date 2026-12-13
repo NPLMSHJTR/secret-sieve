@@ -1,0 +1,43 @@
+name: Release Native Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: secret-sieve-linux-x86_64
+            bin: target/release/secret-sieve
+          - os: windows-latest
+            asset: secret-sieve-windows-x86_64.exe
+            bin: target/release/secret-sieve.exe
+          - os: macos-latest
+            asset: secret-sieve-macos-aarch64
+            bin: target/release/secret-sieve
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release binary
+        run: cargo build --release --bin secret-sieve
+      - name: Smoke test binary
+        shell: bash
+        run: ./${{ matrix.bin }} --smoke-test
+      - name: Stage release artifact
+        shell: bash
+        run: cp "${{ matrix.bin }}" "${{ matrix.asset }}"
+      - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${GITHUB_REF_NAME}" "${{ matrix.asset }}" --clobber

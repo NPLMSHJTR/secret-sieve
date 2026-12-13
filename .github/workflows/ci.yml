@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rust-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - name: Clippy static analysis (-D warnings)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Run secret detection, JWT & SARIF tests
+        run: cargo test -- --nocapture
+      - name: Build native release CLI & smoke-test
+        run: |
+          cargo build --release --bin secret-sieve
+          ./target/release/secret-sieve --smoke-test
+          ./target/release/secret-sieve . --fail-on critical
+      - name: Build WebAssembly cdylib (wasm32-unknown-unknown)
+        run: |
+          cargo build --lib --target wasm32-unknown-unknown --release
+          ls -lh target/wasm32-unknown-unknown/release/secret_sieve.wasm

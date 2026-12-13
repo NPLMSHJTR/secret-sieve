@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>secret-sieve — 纯 Rust 零依赖密钥泄漏扫描 & 本地脱敏工具</title>
+  <meta name="description" content="Blazing-fast zero-dependency pure-Rust secret & API key scanner with Shannon entropy, verified JWT decoding, safe redaction, and SARIF 2.1.0 CI integration. Runs 100% locally in WebAssembly." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="shield-badge" aria-hidden="true">🛡️</div>
+      <div>
+        <h1>secret-sieve <span class="rust-pill">Rust → WASM · 100% 本地离线</span></h1>
+        <p class="subtitle">通用多语言代码/配置密钥扫描器 · 香农信息熵 · JWT 头部验证 · 一键脱敏 · SARIF 2.1.0</p>
+      </div>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="tele-pill">
+        <span class="tele-label">隐私保障</span>
+        <span class="tele-val" style="color:#34d399;">0 字节网络上传</span>
+      </div>
+      <div class="tele-pill">
+        <span class="tele-label">检出风险数</span>
+        <span id="tele-count" class="tele-val mono">Loading .wasm…</span>
+      </div>
+      <div class="tele-pill">
+        <span class="tele-label">扫描耗时</span>
+        <span id="tele-ms" class="tele-val mono">—</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-primary" href="https://github.com/NPLMSHJTR/secret-sieve/releases" target="_blank" rel="noopener">下载原生 CLI (Win/Mac/Linux) ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/NPLMSHJTR/secret-sieve" target="_blank" rel="noopener">GitHub ★</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="btn-row">
+        <button id="btn-sample" class="btn btn-sm" type="button">🧪 载入综合泄漏示例 (.env / YAML / 代码)</button>
+        <label class="btn btn-sm file-label">
+          📂 打开本地文件扫描
+          <input id="file-input" type="file" hidden />
+        </label>
+        <button id="btn-clear" class="btn btn-sm" type="button">🧹 清空</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-redact-copy" class="btn btn-primary btn-sm" type="button">🔒 一键安全脱敏并复制</button>
+        <button id="btn-sarif" class="btn btn-sm" type="button">📥 导出 SARIF 2.1.0</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>待检测代码 / 日志 / <code>.env</code> / 配置文件</h2>
+          <span class="badge">支持 <code>secret-sieve:ignore</code> 行内豁免</span>
+        </div>
+        <textarea id="input-text" class="code-box mono" spellcheck="false" placeholder="粘贴任意代码、.env、Docker Compose、日志或拖拽文件到此处（完全在浏览器本地 Rust WASM 运行，绝不上传服务器）..."></textarea>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>实时安全脱敏结果（可直接发给同事 / AI / Issue）</h2>
+          <span id="copy-toast" class="badge">实时同步</span>
+        </div>
+        <textarea id="redacted-text" class="code-box mono redacted" readonly spellcheck="false"></textarea>
+      </section>
+    </div>
+
+    <section class="card findings-card">
+      <div class="card-head">
+        <h2>检出明细（规则 · 严重度 · 行列 · 香农熵 · 脱敏摘要）</h2>
+        <span id="summary-badge" class="badge mono">0 findings</span>
+      </div>
+      <div id="findings-list" class="findings-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
