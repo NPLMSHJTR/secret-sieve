@@ -18,7 +18,7 @@ mod tests {
     fn detects_major_cloud_ai_vcs_db_and_jwt_secrets() {
         // Synthesize realistic test tokens at runtime so static push-protection never false-positives
         let gh_tok = ["ghp", "_", "9kLm2PqRsT4vWxYz8NqWrTzYpKmJvHxDnBsF"].concat();
-        let aws_tok = ["AKIA", "7X9Q2M4P8L3K5N6R2T9W"].concat();
+        let aws_tok = ["AKIA", "7X9Q2M4P8L3K5N6R"].concat();
         let stripe_tok = ["sk_live_", "9mN2pQ5rT8vW1xY4zA7bC0dE3fG"].concat();
         let db_uri = ["postgres://", "admin:S3cr3tP4ssW0rd99", "@db.prod.internal:5432/app"].concat();
         let jwt = [
