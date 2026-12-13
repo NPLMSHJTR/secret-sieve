@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="335" viewBox="0 0 840 335" role="img" aria-label="secret-sieve terminal output">
+  <rect width="840" height="335" rx="12" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="840" height="34" rx="12" fill="#131c31"/>
+  <rect y="22" width="840" height="12" fill="#131c31"/>
+  <circle cx="20" cy="17" r="5.5" fill="#fb7185"/>
+  <circle cx="38" cy="17" r="5.5" fill="#fbbf24"/>
+  <circle cx="56" cy="17" r="5.5" fill="#34d399"/>
+  <text x="420" y="21" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12">secret-sieve . --fail-on high  (307 KB single binary · 0 crates)</text>
+  <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" xml:space="preserve">
+    <text x="20" y="60" fill="#34d399">$ secret-sieve ./deploy --fail-on high</text>
+    <text x="20" y="88" fill="#fb7185">[CRITICAL] deploy/.env:2:14   github-classic-pat   ghp_****nBsF             [H=4.82]</text>
+    <text x="20" y="108" fill="#fb7185">[CRITICAL] deploy/.env:3:19   aws-access-key       AKIA****5N6R             [H=4.12]</text>
+    <text x="20" y="128" fill="#fb7185">[CRITICAL] deploy/.env:4:16   stripe-live-secret   sk_l****E3fG             [H=5.01]</text>
+    <text x="20" y="148" fill="#fb7185">[CRITICAL] deploy/.env:5:15   db-uri-credentials   postgres://****@db:5432  [H=3.50]</text>
+    <text x="20" y="168" fill="#fdba74">[HIGH]     deploy/.env:6:12   jwt-bearer-token     eyJh****sw5c             [H=5.27]</text>
+    <text x="20" y="188" fill="#fb7185">[CRITICAL] deploy/.env:7:10   pem-private-key      [REDACTED PRIVATE KEY]   [H=3.38]</text>
+    <text x="20" y="208" fill="#fde047">[MEDIUM]   deploy/.env:8:22   high-entropy-secret  v9K#****6dF3             [H=4.58]</text>
+    <text x="20" y="240" fill="#cbd5e1">secret-sieve: scanned 48 files (214.6 KB) in 3.5 ms -- 7 finding(s) (exit 1)</text>
+    <text x="20" y="272" fill="#34d399">$ secret-sieve --redact deploy/.env --output deploy/.env.safe</text>
+    <text x="20" y="294" fill="#86efac">Redacted 7 secret(s) -&gt; deploy/.env.safe  (0.03 ms)</text>
+    <text x="20" y="314" fill="#94a3b8">$ secret-sieve . --format sarif --output secret-sieve.sarif  # GitHub Code Scanning</text>
+  </g>
+</svg>

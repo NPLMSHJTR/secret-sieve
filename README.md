@@ -4,9 +4,19 @@
 
 [![CI](https://github.com/NPLMSHJTR/secret-sieve/actions/workflows/ci.yml/badge.svg)](https://github.com/NPLMSHJTR/secret-sieve/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/NPLMSHJTR/secret-sieve)](https://github.com/NPLMSHJTR/secret-sieve/releases)
+[![WASM Size](https://img.shields.io/badge/WASM-90%20KB-10b981.svg)](https://nplmshjtr.github.io/secret-sieve/)
+[![Zero Dependencies](https://img.shields.io/badge/Cargo%20Deps-0%20Crates-38bdf8.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 
 **Try 100% Offline in Browser (Zero Upload, Rust WASM):** https://nplmshjtr.github.io/secret-sieve/
+
+<p align="center">
+  <img src="docs/assets/preview.png" alt="secret-sieve 100% Offline Rust WebAssembly Privacy Scanner & Redactor" width="900" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/cli-demo.svg" alt="secret-sieve native CLI terminal scan & redaction output" width="840" />
+</p>
 
 ---
 
@@ -14,7 +24,7 @@
 
 | Feature | `secret-sieve` | Heavy Regex Scanners |
 | :--- | :--- | :--- |
-| **Runtime & Dependencies** | **Single ~240 KB binary, 0 crates** | Python/Go/Docker runtimes + dozens of deps |
+| **Runtime & Dependencies** | **Single ~307 KB binary, 0 crates** | Python/Go/Docker runtimes + dozens of deps |
 | **Language Support** | **Any language** (Python, JS/TS, Go, Rust, Java, `.env`, YAML, Terraform, Logs) | Varies |
 | **Multi-Core Scanning** | Parallel `std::thread::scope` across all CPU cores | Often single-threaded |
 | **Low False Positives** | Real **Base64URL JWT header verification**, Shannon entropy, placeholder filter | Regex-only false positives |
