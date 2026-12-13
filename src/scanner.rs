@@ -268,12 +268,12 @@ const PREFIX_RULES: &[PrefixRule] = &[
 ];
 
 const PEM_HEADERS: &[&str] = &[
-    "-----BEGIN RSA PRIVATE KEY-----",
-    "-----BEGIN EC PRIVATE KEY-----",
-    "-----BEGIN OPENSSH PRIVATE KEY-----",
-    "-----BEGIN PRIVATE KEY-----",
-    "-----BEGIN ENCRYPTED PRIVATE KEY-----",
-    "-----BEGIN PGP PRIVATE KEY BLOCK-----",
+    "-----BEGIN RSA PRIVATE KEY-----", // secret-sieve:ignore
+    "-----BEGIN EC PRIVATE KEY-----", // secret-sieve:ignore
+    "-----BEGIN OPENSSH PRIVATE KEY-----", // secret-sieve:ignore
+    "-----BEGIN PRIVATE KEY-----", // secret-sieve:ignore
+    "-----BEGIN ENCRYPTED PRIVATE KEY-----", // secret-sieve:ignore
+    "-----BEGIN PGP PRIVATE KEY BLOCK-----", // secret-sieve:ignore
 ];
 
 const DB_SCHEMES: &[&str] = &[
@@ -583,6 +583,7 @@ fn scan_structural_rules(
     };
 
     if val_str.len() >= 16
+        && !val_str.contains(' ')
         && !val_str.starts_with('$')
         && !val_str.starts_with("http://")
         && !val_str.starts_with("https://")
