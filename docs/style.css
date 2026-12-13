@@ -147,14 +147,21 @@ body {
 
 .finding-row {
   display: grid;
-  grid-template-columns: 88px 180px 1fr 140px 88px;
-  gap: 10px;
+  grid-template-columns: 88px 170px 1fr minmax(140px, 240px) 78px;
+  gap: 12px;
   align-items: center;
   padding: 9px 12px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
   font-size: 0.8rem;
+}
+
+.finding-row code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
 }
 
 .sev-pill {
