@@ -147,7 +147,7 @@ body {
 
 .finding-row {
   display: grid;
-  grid-template-columns: 88px 170px 1fr minmax(140px, 240px) 78px;
+  grid-template-columns: 88px 170px minmax(0, 1fr) 230px 74px;
   gap: 12px;
   align-items: center;
   padding: 9px 12px;
@@ -158,6 +158,8 @@ body {
 }
 
 .finding-row code {
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
